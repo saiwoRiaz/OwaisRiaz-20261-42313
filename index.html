@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart Webpage</title>
+</head>
+<body style="background-color: rgb(13, 80, 236);">
+    <h2 style="color: black;">Shopping Cart Webpage</h2>
+    <div>
+        <input style="background-color: rgb(235, 235, 235);" type="text" id="Product" placeholder="Enter Your Product Name">
+        <button style="background-color: rgb(255, 255, 255);" type="button" id="registerBtn">Add To Cart</button>
+        <button style="background-color: rgb(221, 221, 221);" type="button" id="summaryBtn">Products Summary</button>
+    </div>
+    <p id="message"></p>
+    <p id="totalCount">Total Products: 0</p>
+    <ul id="productList"></ul>
+    <div id="summaryOutput"></div>
+    <div>
+        <label for="product-select">Product Details:</label>
+        <select id="product-select">
+            <option value="Laptop Bag (2000 PKR)">Laptop Bag (2000 PKR)</option>
+            <option value="HeadPhones (1500 PKR)">HeadPhones (1500 PKR)</option>
+            <option value="Computer Mouse (800 PKR)">Computer Mouse (800 PKR)</option>
+        </select>
+    </div>
+    <script>
+        const productDetails = [];
+        const input = document.getElementById("Product");
+        const registerBtn = document.getElementById("registerBtn");
+        const summaryBtn = document.getElementById("summaryBtn");
+        const message = document.getElementById("message");
+        const totalCount = document.getElementById("totalCount");
+        const productList = document.getElementById("productList");
+        const summaryOutput = document.getElementById("summaryOutput");
+        function updateProductList() {
+            productList.innerHTML = "";
+            for (let i = 0; i < productDetails.length; i++) {
+                const li = document.createElement("li");
+                li.textContent = productDetails[i];
+                productList.appendChild(li);
+            }
+            totalCount.textContent = "Total Products: " + productDetails.length;
+        }
+        registerBtn.addEventListener("click", () => {
+            const name = input.value.trim();
+            message.textContent = "";
+            if (name === "") {
+                message.textContent = "Please enter a product name.";
+                return;
+            }
+            const isDuplicate = productDetails.some(
+                (product) => product.toLowerCase() === name.toLowerCase()
+            );
+            if (isDuplicate) {
+                message.textContent = "Error: This product is already added.";
+                return;
+            }
+            productDetails.push(name);
+            input.value = "";
+            updateProductList();
+        })
+            const heading = document.createElement("h3");
+            heading.textContent = "Products Summary";
+            summaryOutput.appendChild(heading);
+            for (let i = 0; i < productDetails.length; i++) {
+                const line = document.createElement("p");
+                line.textContent = (i + 1) + ". " + productDetails[i];
+                summaryOutput.appendChild(line);
+            }
+        ;
+    </script>
+</body>
+</html>
